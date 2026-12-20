@@ -55,9 +55,9 @@ const isFileAvailable = (filePath: string): boolean => {
 };
 
 const getStoredBackups = (tableId: string): Array<IniBackup> =>
+  // Strip legacy lastSwappedAt from stored backups
   (store.get('backups')[tableId] || []).map(({ lastSwappedAt, ...backup }) => ({
     ...backup,
-    createdAt: backup.createdAt,
   }));
 
 const saveStoredBackups = (

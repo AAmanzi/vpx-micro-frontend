@@ -44,7 +44,9 @@ const FileUploadOverlay: FunctionComponent<Props> = ({
       if (typeof rawPath === 'string' && rawPath) {
         return normalizePath(rawPath);
       }
-    } catch (error) { }
+    } catch (error) {
+      //
+    }
 
     return null;
   };
@@ -67,7 +69,7 @@ const FileUploadOverlay: FunctionComponent<Props> = ({
           (item): item is FileSystemItem =>
             Boolean(item?.path) && Boolean(item?.name),
         )
-        .map(item => ({
+        .map((item) => ({
           ...item,
           path: normalizePath(item.path),
         }));
@@ -98,48 +100,48 @@ const FileUploadOverlay: FunctionComponent<Props> = ({
     const resolvedItems = await Promise.all(
       (dropItems.length > 0
         ? dropItems
-          .filter((item) => item.kind === 'file')
-          .map(async (item) => {
-            const file = item.getAsFile();
-            if (!file) {
-              return [] as Array<FileSystemItem>;
-            }
+            .filter((item) => item.kind === 'file')
+            .map(async (item) => {
+              const file = item.getAsFile();
+              if (!file) {
+                return [] as Array<FileSystemItem>;
+              }
 
-            const filePath = getPathForFile(file);
-            if (!filePath) {
-              return [] as Array<FileSystemItem>;
-            }
+              const filePath = getPathForFile(file);
+              if (!filePath) {
+                return [] as Array<FileSystemItem>;
+              }
 
-            const entry = item.webkitGetAsEntry?.();
-            const isDirectory = Boolean(entry?.isDirectory);
-            if (!isValidFile(filePath, isDirectory)) {
-              return [] as Array<FileSystemItem>;
-            }
+              const entry = item.webkitGetAsEntry?.();
+              const isDirectory = Boolean(entry?.isDirectory);
+              if (!isValidFile(filePath, isDirectory)) {
+                return [] as Array<FileSystemItem>;
+              }
 
-            if (isDirectory) {
-              return getDirectoryTree(filePath);
+              if (isDirectory) {
+                return getDirectoryTree(filePath);
+              }
+
+              return [
+                {
+                  path: filePath,
+                  name: file.name,
+                },
+              ];
+            })
+        : files.map(async (file) => {
+            const path = getPathForFile(file);
+            if (!path || !isValidFile(path, false)) {
+              return [] as Array<FileSystemItem>;
             }
 
             return [
               {
-                path: filePath,
+                path,
                 name: file.name,
               },
             ];
-          })
-        : files.map(async (file) => {
-          const path = getPathForFile(file);
-          if (!path || !isValidFile(path, false)) {
-            return [] as Array<FileSystemItem>;
-          }
-
-          return [
-            {
-              path,
-              name: file.name,
-            },
-          ];
-        })) as Array<Promise<Array<FileSystemItem>>>,
+          })) as Array<Promise<Array<FileSystemItem>>>,
     );
 
     return resolvedItems.flat();

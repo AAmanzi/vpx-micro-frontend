@@ -24,7 +24,7 @@ const LockedSetting: FunctionComponent<Props> = ({
 }) => {
   const { showErrorToast } = useToastContext();
 
-  const [isLocked, setIsLocked] = useState(!Boolean(savedValue));
+  const [isLocked, setIsLocked] = useState(!savedValue);
   const [editValue, setEditValue] = useState(savedValue);
 
   useEffect(() => {

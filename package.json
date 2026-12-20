@@ -30,7 +30,11 @@
     "build:next": "next build",
     "start:next": "next start",
     "vpx:cgamename": "node scripts/vpx-cgamename.js",
-    "db:reset": "electron scripts/reset-db.js"
+    "db:reset": "electron scripts/reset-db.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src --ext .ts,.tsx",
+    "lint:fix": "yarn lint --fix",
+    "format": "prettier --write ."
   },
   "devDependencies": {
     "@electron/osx-sign": "1.3.1",
@@ -38,7 +42,7 @@
     "@types/node": "^20.8.4",
     "@types/react": "^18.2.66",
     "@types/react-dom": "^18.2.22",
-    "@types/semver": "^7.7.1",
+    "@types/semver": "^7.8.0",
     "@typescript-eslint/eslint-plugin": "^7.2.0",
     "@typescript-eslint/parser": "^7.2.0",
     "@vitejs/plugin-react": "^4.2.1",

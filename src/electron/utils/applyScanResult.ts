@@ -56,7 +56,9 @@ export function deleteUnusedRoms(roms: Array<FileSystemItem>): void {
   roms.forEach((rom) => {
     try {
       deleteFile(rom.path);
-    } catch {}
+    } catch {
+      //
+    }
   });
 }
 

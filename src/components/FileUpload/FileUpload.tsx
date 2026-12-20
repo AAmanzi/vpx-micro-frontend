@@ -37,7 +37,9 @@ const FileUpload: FunctionComponent<Props> = ({
       if (typeof rawPath === 'string' && rawPath) {
         return normalizePath(rawPath);
       }
-    } catch (error) {}
+    } catch (error) {
+      //
+    }
 
     return null;
   };
@@ -60,7 +62,7 @@ const FileUpload: FunctionComponent<Props> = ({
           (item): item is FileSystemItem =>
             Boolean(item?.path) && Boolean(item?.name),
         )
-        .map(item => ({
+        .map((item) => ({
           ...item,
           path: normalizePath(item.path),
         }));
@@ -170,7 +172,7 @@ const FileUpload: FunctionComponent<Props> = ({
         return;
       }
 
-      const normalizedItems = result.data.map(item => ({
+      const normalizedItems = result.data.map((item) => ({
         ...item,
         path: normalizePath(item.path),
       }));

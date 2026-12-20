@@ -1,4 +1,4 @@
-import { FunctionComponent, FormEvent } from 'react';
+import { FormEvent, FunctionComponent } from 'react';
 
 import { Props } from './types';
 

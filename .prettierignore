@@ -1,0 +1,23 @@
+# Dependencies and lockfiles
+/node_modules/
+/yarn.lock
+
+# Next.js and Electron build output
+/.next/
+/out/
+/build/
+/dist/
+/dist-electron/
+/next-env.d.ts
+/src/electron/preload.js
+
+# TypeScript and test artifacts
+*.tsbuildinfo
+/coverage/
+
+# Local files
+/.vscode/
+/gitignore/
+*.log
+
+/docs/

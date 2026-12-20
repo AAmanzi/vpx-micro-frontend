@@ -2,7 +2,6 @@ import classNames from 'classnames';
 import { FunctionComponent } from 'react';
 
 import Checkbox from 'src/components/Checkbox';
-import Icon from 'src/components/Icon';
 import { FileSystemItem } from 'src/types/file';
 
 import SectionHeader from '../SectionHeader';

@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { FunctionComponent, MouseEvent, useState } from 'react';
+import { FunctionComponent, useState } from 'react';
 
 import FolderPicker from 'src/components/FolderPicker';
 import Icon from 'src/components/Icon';

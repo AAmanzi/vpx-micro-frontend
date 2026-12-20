@@ -69,8 +69,6 @@ const Input: FunctionComponent<Props> = ({
     ref.current?.focus();
   };
 
-  /* eslint-disable jsx-a11y/no-autofocus */
-
   const input = (
     <>
       <div

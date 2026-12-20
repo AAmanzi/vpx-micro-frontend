@@ -95,13 +95,10 @@ const Toast: FunctionComponent<Props> = ({
         <Icon icon={getIcon()} className={style.icon} />
       </div>
       <div>
-        <div
-          className={classNames('primary-text-color', 'body-sm-bold')}>
+        <div className={classNames('primary-text-color', 'body-sm-bold')}>
           {getTitle()}
         </div>
-        <div className='secondary-text-color body-xs-semibold'>
-          {message}
-        </div>
+        <div className='secondary-text-color body-xs-semibold'>{message}</div>
       </div>
       <button type='button' className={style.closeButton} onClick={close}>
         <Icon
