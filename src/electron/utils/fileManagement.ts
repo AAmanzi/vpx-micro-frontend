@@ -90,6 +90,7 @@ export const moveFile = (sourcePath: string, destinationPath: string): void => {
 
   try {
     fs.renameSync(resolvedSourcePath, resolvedDestinationPath);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error?.code !== 'EXDEV') {
       throw error;
@@ -111,6 +112,7 @@ export const deleteFile = (sourcePath: string): void => {
     }
 
     fs.unlinkSync(resolvedSourcePath);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error?.code === 'ENOENT') {
       return;
@@ -127,6 +129,8 @@ export const removeEmptyParentDirectories = (
   let currentDirectory = path.dirname(resolveUserPath(sourcePath));
   const homeDirectory = path.resolve(os.homedir());
 
+  // TODO: refactor to not use constant condition
+  // eslint-disable-next-line no-constant-condition
   while (true) {
     const resolvedCurrentDirectory = path.resolve(currentDirectory);
     const parentDirectory = path.dirname(resolvedCurrentDirectory);
@@ -162,6 +166,7 @@ export const removeEmptyParentDirectories = (
 
         try {
           fs.unlinkSync(entryPath);
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
         } catch (error: any) {
           if (error?.code !== 'ENOENT') {
             throw error;
@@ -171,6 +176,7 @@ export const removeEmptyParentDirectories = (
 
       fs.rmdirSync(resolvedCurrentDirectory);
       currentDirectory = parentDirectory;
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
     } catch (error: any) {
       if (
         error?.code === 'ENOENT' ||
@@ -192,6 +198,7 @@ export const createDirectoryIfNotExists = (directoryPath: string): boolean => {
   try {
     const directoryStat = fs.statSync(resolvedDirectoryPath);
     return directoryStat.isDirectory();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
     if (error?.code !== 'ENOENT') {
       return false;

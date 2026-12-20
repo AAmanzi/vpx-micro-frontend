@@ -16,7 +16,15 @@ module.exports = {
     'react-hooks/rules-of-hooks': 'off',
     'import/no-anonymous-default-export': 'off',
     'import/order': 'off',
-    '@typescript-eslint/no-unused-vars': 'warn',
+    '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true }],
     '@typescript-eslint/array-type': 'off',
   },
+  overrides: [
+    {
+      files: ['src/electron/**/*.ts'],
+      rules: {
+        'no-console': 'off',
+      },
+    },
+  ],
 };

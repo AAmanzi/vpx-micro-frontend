@@ -2,7 +2,7 @@
 // Set the data directory before importing modules that initialize stores.
 import './devPaths';
 
-import { spawn } from 'child_process';
+import { ChildProcess, spawn } from 'child_process';
 import { BrowserWindow, Menu, app, dialog, ipcMain } from 'electron';
 import fs from 'fs';
 import http from 'http';
@@ -57,7 +57,7 @@ process.on('SIGINT', () => logStream.end());
 process.on('SIGTERM', () => logStream.end());
 
 const NEXT_PORT = process.env.NEXT_PORT || 3000;
-let nextProcess: any = null;
+let nextProcess: ChildProcess | null = null;
 let startupComplete = false;
 
 function startNext() {
@@ -72,7 +72,7 @@ function startNext() {
   }
 
   nextProcess = spawn(pkgManager, args, { cwd, shell: true, stdio: 'inherit' });
-  nextProcess.on('close', (code: number, signal: any) => {
+  nextProcess.on('close', (code, signal) => {
     console.log(`Next process exited with ${code || signal}`);
   });
 }
@@ -494,7 +494,9 @@ function shutdownNext() {
   if (nextProcess && !nextProcess.killed) {
     try {
       nextProcess.kill();
-    } catch (e) {}
+    } catch (e) {
+      //
+    }
   }
 }
 

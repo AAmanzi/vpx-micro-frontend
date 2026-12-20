@@ -396,7 +396,6 @@ const ImportTablesModal: FunctionComponent<Props> = ({
       }
       onClose();
     } catch (error) {
-      console.error('Failed to complete table import:', error);
       showErrorToast('Failed to complete table import');
     } finally {
       isSubmittingRef.current = false;

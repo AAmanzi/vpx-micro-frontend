@@ -78,7 +78,7 @@ const Landing: FunctionComponent<Props> = () => {
             androidFeaturesEnabled
           />
         );
-      case View.recentlyPlayed:
+      case View.recentlyPlayed: {
         const sortedTables = [...tables].sort((a, b) => {
           return (
             new Date(b.lastPlayedTimestamp || 0).getTime() -
@@ -100,6 +100,7 @@ const Landing: FunctionComponent<Props> = () => {
             isOrderPickerDisabled
           />
         );
+      }
       case View.archive:
         return (
           <TablesView

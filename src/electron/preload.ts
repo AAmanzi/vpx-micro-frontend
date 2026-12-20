@@ -21,7 +21,7 @@ import type {
 import type { GroupType, ResolvedTable, ScanResult } from 'src/types/table';
 import type { AvailableUpdate } from 'src/types/updates';
 
-const invoke = <T>(channel: string, ...args: any[]): Promise<T> =>
+const invoke = <T>(channel: string, ...args: unknown[]): Promise<T> =>
   ipcRenderer.invoke(channel, ...args);
 
 const frontendApi: Api = {

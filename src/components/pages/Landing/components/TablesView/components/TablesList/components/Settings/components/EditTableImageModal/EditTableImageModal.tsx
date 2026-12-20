@@ -1,5 +1,5 @@
 import classNames from 'classnames';
-import { FunctionComponent, useEffect, useMemo, useState } from 'react';
+import { FunctionComponent, useEffect, useState } from 'react';
 
 import Button, {
   Size as ButtonSize,
@@ -93,10 +93,6 @@ const EditTableImageModal: FunctionComponent<Props> = ({
   }, [id, currentImgUrl, showErrorToast]);
 
   const hasSelectionChanged = selectedImgUrl !== currentSelection;
-  const hasCandidates = useMemo(
-    () => candidateImgUrls.length > 0,
-    [candidateImgUrls],
-  );
   const manualSelection = normalizeImageUrl(manualImgUrl);
 
   const handleToggleManualSection = () => {

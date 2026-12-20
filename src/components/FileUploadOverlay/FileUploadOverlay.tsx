@@ -44,7 +44,9 @@ const FileUploadOverlay: FunctionComponent<Props> = ({
       if (typeof rawPath === 'string' && rawPath) {
         return normalizePath(rawPath);
       }
-    } catch (error) {}
+    } catch (error) {
+      //
+    }
 
     return null;
   };
