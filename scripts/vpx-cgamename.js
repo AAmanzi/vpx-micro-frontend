@@ -13,7 +13,9 @@ function parseArgs(argv) {
     return null;
   }
 
-  const fileFlagIndex = args.findIndex((arg) => arg === '--file' || arg === '-f');
+  const fileFlagIndex = args.findIndex(
+    (arg) => arg === '--file' || arg === '-f',
+  );
 
   if (fileFlagIndex !== -1) {
     return args[fileFlagIndex + 1] || null;
@@ -55,7 +57,8 @@ function utf16beToLe(buffer) {
     return buffer;
   }
 
-  const source = buffer.length % 2 === 0 ? buffer : buffer.subarray(0, buffer.length - 1);
+  const source =
+    buffer.length % 2 === 0 ? buffer : buffer.subarray(0, buffer.length - 1);
   const swapped = Buffer.from(source);
 
   for (let i = 0; i < swapped.length; i += 2) {
@@ -98,13 +101,16 @@ function getDecodeCandidates(buffer) {
 
 function stripCommentAndSpace(value) {
   const commentIndex = value.indexOf("'");
-  const withoutComment = commentIndex === -1 ? value : value.slice(0, commentIndex);
+  const withoutComment =
+    commentIndex === -1 ? value : value.slice(0, commentIndex);
 
   return withoutComment.trim();
 }
 
 function extractGameName(scriptText) {
-  const quotedMatch = scriptText.match(/\bcGameName\s*=\s*(["'])([^\r\n]*?)\1/i);
+  const quotedMatch = scriptText.match(
+    /\bcGameName\s*=\s*(["'])([^\r\n]*?)\1/i,
+  );
 
   if (quotedMatch?.[2] != null) {
     return stripCommentAndSpace(quotedMatch[2]);
@@ -137,7 +143,9 @@ function main() {
   const isVpxExtension = path.extname(resolvedPath).toLowerCase() === '.vpx';
 
   if (!isVpxExtension) {
-    console.error('Warning: file does not have a .vpx extension; attempting to parse anyway.');
+    console.error(
+      'Warning: file does not have a .vpx extension; attempting to parse anyway.',
+    );
   }
 
   const fileBuffer = fs.readFileSync(resolvedPath);

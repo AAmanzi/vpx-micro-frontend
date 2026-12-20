@@ -34,21 +34,13 @@ const Collapsible: FunctionComponent<Props> = ({
           <Icon icon={icon} className={classNames(style.icon)} />
         </div>
         <div className={style.titleWrapper}>
-          <h4
-            className={classNames(
-              'primary-text-color',
-              'body-sm-semibold',
-            )}>
+          <h4 className={classNames('primary-text-color', 'body-sm-semibold')}>
             {title}
           </h4>
-          <p className='secondary-text-color body-xs-regular'>
-            {description}
-          </p>
+          <p className='secondary-text-color body-xs-regular'>{description}</p>
         </div>
         <div className={style.countAndChevronWrapper}>
-          <div className={classNames('body-sm-bold', style.count)}>
-            {count}
-          </div>
+          <div className={classNames('body-sm-bold', style.count)}>{count}</div>
           <Icon
             icon='chevron-right'
             className={classNames('secondary-text-color', style.chevron, {

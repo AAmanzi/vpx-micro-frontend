@@ -27,5 +27,7 @@ module.exports = async (options) => {
     '--verbose=2',
     options.app,
   ]);
-  console.log('macOS app signature integrity verified (ad-hoc; not notarized).');
+  console.log(
+    'macOS app signature integrity verified (ad-hoc; not notarized).',
+  );
 };

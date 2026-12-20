@@ -72,8 +72,7 @@ const SettingsPopover: FunctionComponent<Props> = ({
     const anchorRect = anchor.getBoundingClientRect();
 
     const spaceAbove = triggerRect.top - GUTTER_PX;
-    const spaceBelow =
-      window.innerHeight - triggerRect.bottom - GUTTER_PX;
+    const spaceBelow = window.innerHeight - triggerRect.bottom - GUTTER_PX;
 
     let topViewport = triggerRect.top - menuRect.height - GAP_PX;
 
