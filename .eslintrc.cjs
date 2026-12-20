@@ -13,7 +13,6 @@ module.exports = {
   rules: {
     'no-console': 'warn',
     'react-hooks/exhaustive-deps': 'off',
-    'react-hooks/rules-of-hooks': 'off',
     'import/no-anonymous-default-export': 'off',
     'import/order': 'off',
     '@typescript-eslint/no-unused-vars': ['warn', { ignoreRestSiblings: true }],
